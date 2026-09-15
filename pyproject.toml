@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edith-local"
+version = "0.1.0"
+description = "Local-first bilingual coding assistant"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = { text = "Proprietary" }
+dependencies = [
+  "cryptography>=44,<47",
+  "qrcode>=8,<9",
+  "fastapi>=0.115,<1",
+  "httpx>=0.27,<1",
+  "numpy>=2,<3",
+  "onnxruntime>=1.20,<2",
+  "pydantic>=2.9,<3",
+  "psutil>=6,<8",
+  "tokenizers>=0.21,<1",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+automation = ["playwright>=1.50,<2"]
+automation-browser-use = ["browser-use>=0.13,<0.14"]
+headroom = ["headroom-ai>=0.37,<0.38"]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-asyncio>=0.24,<1",
+  "mypy>=1.13,<2",
+  "ruff>=0.8,<1",
+  "types-psutil>=6,<8",
+]
+voice = [
+  "faster-whisper>=1.1,<2",
+  "kokoro-onnx>=0.4,<1",
+  "numpy>=2,<3",
+  "sounddevice>=0.5,<1",
+]
+rag = [
+  "huggingface-hub>=1.0,<2",
+]
+training = [
+  "bitsandbytes>=0.46,<1",
+  "datasets>=4,<5",
+  "peft>=0.18,<1",
+  "pillow>=10,<13",
+  "torch>=2.9,<3",
+  "torchvision>=0.24,<1",
+  "transformers>=5,<6",
+]
+
+[project.scripts]
+edith = "edith.cli:main"
+edith-server = "edith.server:main"
+edith-pipeline = "edith.training.cli:main"
+edith-index = "edith.repository.cli:main"
+edith-voice = "edith.voice.cli:main"
+edith-embeddings = "edith.retrieval.cli:main"
+edith-memory = "edith.memory.cli:main"
+edith-token = "edith.auth:main"
+edith-bilingual-eval = "edith.evaluation.cli:main"
+edith-bakeoff = "edith.bakeoff.cli:main"
+edith-train = "edith.zero.cli:main"
+edith-eval-summary = "edith.evaluation.summary_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edith"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["edith"]

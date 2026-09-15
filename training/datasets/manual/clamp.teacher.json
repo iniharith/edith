@@ -1,0 +1,26 @@
+{
+  "task_id": "synthetic-python-clamp-v1",
+  "final_answer": "Implemented bounded clamping with explicit inverted-range validation. All supplied assertions pass.",
+  "proposed_plan": ["Inspect requirements", "Validate bounds", "Clamp using min and max", "Run tests"],
+  "tool_calls": [
+    {"name": "read_file", "arguments": {"path": "solution.py"}},
+    {"name": "replace_text", "arguments": {"path": "solution.py", "old": "    raise NotImplementedError", "new": "    if minimum > maximum:\n        raise ValueError('minimum must not exceed maximum')\n    return max(minimum, min(value, maximum))"}},
+    {"name": "run_command", "arguments": {"program": "python", "args": ["test_solution.py"]}}
+  ],
+  "patch": "--- a/solution.py\n+++ b/solution.py\n@@\n-    raise NotImplementedError\n+    if minimum > maximum:\n+        raise ValueError('minimum must not exceed maximum')\n+    return max(minimum, min(value, maximum))\n",
+  "files": {"solution.py": "def clamp(value, minimum, maximum):\n    if minimum > maximum:\n        raise ValueError('minimum must not exceed maximum')\n    return max(minimum, min(value, maximum))\n"},
+  "test_commands": [["python", "test_solution.py"]],
+  "corrections": [],
+  "final_verified_result": "test_solution.py exited with code 0 and printed 4 tests passed.",
+  "concise_reasoning_summary": "Validate the interval first, then bound the value with min and max.",
+  "metadata": {
+    "teacher_name": "GPT-5.6 Luna Fast",
+    "date": "2026-09-03",
+    "prompt_version": "observable-coding-v1",
+    "task_identifier": "synthetic-python-clamp-v1",
+    "repository_identifier": "synthetic:clamp-v1",
+    "model_settings": {}
+  },
+  "provenance": "Synthetic held-out task authored for the EDITH pipeline and manually imported from an OpenCode teacher session.",
+  "source_license": "CC0-1.0 synthetic fixture"
+}

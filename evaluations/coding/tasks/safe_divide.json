@@ -1,0 +1,11 @@
+{
+  "id": "synthetic-python-safe-divide-v1",
+  "task": "Implement safe_divide(a, b) in solution.py and raise ValueError for a zero divisor.",
+  "language": "python",
+  "repository_context": "Synthetic held-out repository containing solution.py and test_solution.py.",
+  "starter_files": {"solution.py": "def safe_divide(a, b):\n    raise NotImplementedError\n"},
+  "test_files": {"test_solution.py": "from solution import safe_divide\nassert safe_divide(8, 2) == 4\nassert safe_divide(5, 2) == 2.5\ntry:\n    safe_divide(1, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('zero divisor was accepted')\nprint('3 tests passed')\n"},
+  "test_command": ["python", "test_solution.py"],
+  "success_criteria": ["All executable assertions pass", "Zero divisor is rejected"],
+  "split": "test"
+}

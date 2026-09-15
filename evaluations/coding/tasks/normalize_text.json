@@ -1,0 +1,11 @@
+{
+  "id": "synthetic-python-normalize-text-v1",
+  "task": "Implement normalize_text(value) in solution.py by trimming surrounding whitespace and lowercasing the text.",
+  "language": "python",
+  "repository_context": "Synthetic held-out repository containing solution.py and test_solution.py.",
+  "starter_files": {"solution.py": "def normalize_text(value):\n    raise NotImplementedError\n"},
+  "test_files": {"test_solution.py": "from solution import normalize_text\nassert normalize_text('  Hello  ') == 'hello'\nassert normalize_text('EDITH') == 'edith'\nassert normalize_text('  mixed Case  ') == 'mixed case'\nprint('3 tests passed')\n"},
+  "test_command": ["python", "test_solution.py"],
+  "success_criteria": ["All executable assertions pass", "Whitespace is trimmed"],
+  "split": "validation"
+}

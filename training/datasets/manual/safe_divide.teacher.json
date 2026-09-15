@@ -1,0 +1,19 @@
+{
+  "task_id": "synthetic-python-safe-divide-v1",
+  "final_answer": "Implemented safe division with explicit zero-divisor validation. The supplied assertions pass.",
+  "proposed_plan": ["Inspect the starter function", "Reject a zero divisor", "Return the quotient", "Run the supplied test"],
+  "tool_calls": [
+    {"name": "read_file", "arguments": {"path": "solution.py"}},
+    {"name": "replace_text", "arguments": {"path": "solution.py", "old": "    raise NotImplementedError", "new": "    if b == 0:\n        raise ValueError('divisor must not be zero')\n    return a / b"}},
+    {"name": "run_command", "arguments": {"program": "python", "args": ["test_solution.py"]}}
+  ],
+  "patch": "--- a/solution.py\n+++ b/solution.py\n@@\n-    raise NotImplementedError\n+    if b == 0:\n+        raise ValueError('divisor must not be zero')\n+    return a / b\n",
+  "files": {"solution.py": "def safe_divide(a, b):\n    if b == 0:\n        raise ValueError('divisor must not be zero')\n    return a / b\n"},
+  "test_commands": [["python", "test_solution.py"]],
+  "corrections": [],
+  "final_verified_result": "test_solution.py exited with code 0 and printed 3 tests passed.",
+  "concise_reasoning_summary": "Validate the divisor before performing division and return the quotient otherwise.",
+  "metadata": {"teacher_name": "GPT-5.6 Luna Fast", "date": "2026-09-04", "prompt_version": "observable-coding-v1", "task_identifier": "synthetic-python-safe-divide-v1", "repository_identifier": "synthetic:safe-divide-v1", "model_settings": {}},
+  "provenance": "Synthetic task authored for the EDITH pipeline and manually verified in an OpenCode teacher session.",
+  "source_license": "CC0-1.0 synthetic fixture"
+}

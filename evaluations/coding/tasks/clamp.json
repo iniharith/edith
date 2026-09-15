@@ -1,0 +1,11 @@
+{
+  "id": "synthetic-python-clamp-v1",
+  "task": "Implement clamp(value, minimum, maximum) and reject an inverted range.",
+  "language": "python",
+  "repository_context": "Synthetic held-out repository containing solution.py and test_solution.py.",
+  "starter_files": {"solution.py": "def clamp(value, minimum, maximum):\n    raise NotImplementedError\n"},
+  "test_files": {"test_solution.py": "from solution import clamp\n\nassert clamp(5, 0, 10) == 5\nassert clamp(-1, 0, 10) == 0\nassert clamp(11, 0, 10) == 10\ntry:\n    clamp(1, 2, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('inverted range must fail')\nprint('4 tests passed')\n"},
+  "test_command": ["python", "test_solution.py"],
+  "success_criteria": ["All four executable assertions pass", "Inverted bounds raise ValueError"],
+  "split": "test"
+}

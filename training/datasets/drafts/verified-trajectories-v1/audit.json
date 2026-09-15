@@ -1,0 +1,8 @@
+{
+  "new_records": 84,
+  "exact_prompt_overlap": [],
+  "content_token_lower_bound_min": 1405,
+  "content_token_lower_bound_max": 2855,
+  "content_over_1536": 72,
+  "note": "Content-only lower bound excludes role/template tokens. Do not train until exact template token lengths and target preservation pass."
+}

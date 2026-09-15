@@ -1,0 +1,11 @@
+{
+  "id": "synthetic-python-subtract-v1",
+  "task": "Implement subtract(a, b) in solution.py and preserve numeric subtraction semantics.",
+  "language": "python",
+  "repository_context": "Synthetic repository containing solution.py and test_solution.py.",
+  "starter_files": {"solution.py": "def subtract(a, b):\n    raise NotImplementedError\n"},
+  "test_files": {"test_solution.py": "from solution import subtract\nassert subtract(7, 2) == 5\nassert subtract(-2, 3) == -5\nassert subtract(1.5, .5) == 1.0\nprint('3 tests passed')\n"},
+  "test_command": ["python", "test_solution.py"],
+  "success_criteria": ["All three executable assertions pass", "Only solution.py changes"],
+  "split": "train"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "edith-pet",
+  "productName": "EDITH Pet",
+  "version": "0.1.0",
+  "description": "EDITH floating desktop pet with push-to-talk voice",
+  "main": "src/main.cjs",
+  "private": true,
+  "author": "EDITH",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "build": "electron-builder --win portable --x64"
+  },
+  "devDependencies": { "electron": "44.0.0", "electron-builder": "26.15.3" },
+  "build": {
+    "appId": "local.edith.pet",
+    "productName": "EDITH Pet",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "build/icon.ico", "package.json"],
+    "win": { "target": ["portable"], "icon": "build/icon.ico", "signExecutable": false },
+    "portable": { "artifactName": "EDITH-Pet.exe" }
+  }
+}

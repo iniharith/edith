@@ -1,0 +1,20 @@
+{
+  "dataset_version": "verified-trajectories-v3",
+  "counts": {
+    "train": 800
+  },
+  "retained_records": 716,
+  "new_records": 84,
+  "human_approval_required": true,
+  "individual_human_review": false,
+  "training_authorization": "explicit_user_request_2026-09-08",
+  "status": "prepared_not_trained",
+  "sha256": {
+    "train.jsonl": "145f4258fd0ae7a5cee59af22589118f7dc8fa00a0e128c72bf615babcef7eac"
+  },
+  "source": "verified-trajectories-v1; real execution evidence retained there; compact instructions and verification state, unchanged actions and observations",
+  "exact_prompt_overlap": [],
+  "retention_exact": true,
+  "token_audit": "all 800 records fit 1536 tokens with complete action targets; max 1528",
+  "limitation": "Exact prompt non-overlap does not establish independence from development suites used to guide earlier training."
+}

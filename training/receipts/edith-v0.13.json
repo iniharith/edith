@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "adapter": "edith-v0.13",
+  "student": "edith",
+  "base_model": "Iniharith/gemma-4-E2B-it",
+  "base_path": "models/base/gemma-4-E2B-it",
+  "dataset": "training/datasets/generated/v0.15.0",
+  "dataset_sha256": "53afda2714be123fc136414599e8a7b91bd583b179693576677059b6c936ed14",
+  "training_records": 659,
+  "training_seconds": 2056,
+  "train_loss": 0.7639,
+  "recipe": {
+    "method": "qlora",
+    "quantization": "nf4",
+    "rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": "self_attn.q_proj|k_proj|v_proj|o_proj",
+    "sequence_length": 1024,
+    "batch_size": 1,
+    "gradient_accumulation": 8,
+    "gradient_checkpointing": true,
+    "epochs": 2,
+    "learning_rate": 5e-05,
+    "scheduler": "linear with warmup",
+    "environment": {
+      "EDITH_GEMMA_DEVICE": "hybrid",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "HF_DEACTIVATE_ASYNC_LOAD": "1"
+    }
+  },
+  "evaluation": {
+    "track": "live",
+    "quantization": "nf4",
+    "decoding": "greedy, do_sample=false",
+    "max_new_tokens": {"192": {"v1": "10/10", "v2": "10/10"}, "512": {"v1": "10/10", "v2": "10/10"}},
+    "reports_192": [
+      "evaluations/reports/v13-matched-v1-20260907-192.json",
+      "evaluations/reports/v13-matched-v2-20260907-192.json"
+    ],
+    "reports_512": [
+      "evaluations/reports/v13-matched-v1-20260907-512.json",
+      "evaluations/reports/v13-matched-v2-20260907-512.json"
+    ],
+    "fixture_sha256": {
+      "v1": "4b2a1052f19a6c7f4ad6d344072731d3875beed154724e890765d87da1960940",
+      "v2": "98e9dc8d3eb2121abe3d6570fc4fe74a2b387d1e6e3e2048e046072c5a4ed88c"
+    }
+  },
+  "overlap": {
+    "exact_task_prompt_overlap_with_v1_or_v2": 0,
+    "limitation": "Exact-prompt contamination check only; does not prove broad generalization."
+  },
+  "human_review": {
+    "human_approval_required": true,
+    "individual_human_review": false,
+    "note": "Synthetic assistant-authored actions under explicit user training authorization (2026-09-07)."
+  },
+  "contain_chain_of_thought": false,
+  "promotion_gate": {
+    "requirement": "10/10 on both frozen bilingual suites (matched 192-token live config)",
+    "met": true,
+    "note": "v0.13 measured 10/10 on v1 and v2 at both 192 and 512 generated tokens. This scores ten narrow synthetic bilingual action fixtures per suite and does not measure broad bilingual coding intelligence."
+  }
+}

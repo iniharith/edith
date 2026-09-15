@@ -1,0 +1,11 @@
+{
+  "id": "synthetic-python-add-v1",
+  "task": "Implement add(a, b) in solution.py and preserve numeric addition semantics.",
+  "language": "python",
+  "repository_context": "Synthetic repository containing solution.py and test_solution.py.",
+  "starter_files": {"solution.py": "def add(a, b):\n    raise NotImplementedError\n"},
+  "test_files": {"test_solution.py": "from solution import add\n\nassert add(2, 3) == 5\nassert add(-2, 2) == 0\nassert add(1.5, 2.5) == 4.0\nprint('3 tests passed')\n"},
+  "test_command": ["python", "test_solution.py"],
+  "success_criteria": ["All three executable assertions pass", "Only solution.py changes"],
+  "split": "train"
+}

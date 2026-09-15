@@ -1,0 +1,12 @@
+<resources>
+    <string name="offline_title">Your laptop.\nYour assistant.</string>
+    <string name="offline_description">Connect to your local EDITH to chat, code, and use your camera or voice.</string>
+    <string name="offline_step_start">1   Start EDITH on your laptop</string>
+    <string name="offline_step_usb">2   Connect this phone by USB</string>
+    <string name="offline_usb_hint">Allow USB debugging when Android asks.</string>
+    <string name="offline_step_pair">3   Pair from your laptop</string>
+    <string name="offline_retry">Try again</string>
+    <string name="offline_note">EDITH is running on your laptop. Keep the USB connection active.</string>
+    <string name="offline_announcement">EDITH is disconnected. Connect your laptop, then try again.</string>
+    <string name="picker_unavailable">Android\'s file picker is unavailable on this device.</string>
+</resources>

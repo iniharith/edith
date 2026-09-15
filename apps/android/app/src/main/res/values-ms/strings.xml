@@ -1,0 +1,12 @@
+<resources>
+    <string name="offline_title">Komputer anda.\nPembantu anda.</string>
+    <string name="offline_description">Sambung ke EDITH setempat anda untuk berbual, menulis kod, dan menggunakan kamera atau suara.</string>
+    <string name="offline_step_start">1   Mulakan EDITH pada komputer riba</string>
+    <string name="offline_step_usb">2   Sambung telefon ini melalui USB</string>
+    <string name="offline_usb_hint">Benarkan penyahpepijatan USB apabila diminta oleh Android.</string>
+    <string name="offline_step_pair">3   Pasangkan melalui komputer riba</string>
+    <string name="offline_retry">Cuba lagi</string>
+    <string name="offline_note">EDITH berjalan pada komputer riba anda. Kekalkan sambungan USB semasa menggunakannya.</string>
+    <string name="offline_announcement">Sambungan EDITH terputus. Sambungkan komputer riba anda, kemudian cuba lagi.</string>
+    <string name="picker_unavailable">Pemilih fail Android tidak tersedia pada peranti ini.</string>
+</resources>

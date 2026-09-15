@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "edith-local",
+  "base_model": "qwen2.5vl:3b",
+  "provider": "Ollama",
+  "license": "Apache-2.0",
+  "revision": "ollama:fb90415cde1e",
+  "deployment_id": "ollama:1a438fab1414",
+  "quantization": "Ollama packaged quantization",
+  "checksum": "Ollama content-addressed model ID 1a438fab1414",
+  "prompt_format": "OpenAI-compatible chat with strict JSON agent actions",
+  "context_size": 4096,
+  "capabilities": ["text", "image", "json"],
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_bytes": 4294967296,
+    "ram_bytes_approximate": 16558182400,
+    "observed_runtime_split": "57% CPU / 43% GPU",
+    "observed_loaded_size_bytes_approximate": 3500000000
+  },
+  "limitations": [
+    "The model is not AGI and is not a frontier model.",
+    "Held-out synthetic clamp task failed on 2026-09-03.",
+    "Model quality must be measured through versioned evaluations."
+  ]
+}

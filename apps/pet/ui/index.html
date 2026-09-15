@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EDITH Pet</title><link rel="stylesheet" href="/pet/pet.css"></head>
+<body data-state="idle" data-connected="false" class="mode-character">
+<div class="stage" aria-label="EDITH floating pet">
+<div class="scene">
+  <div id="bubble" class="bubble" hidden><span id="bubbleText"></span><span class="b-typing" aria-hidden="true">···</span></div>
+  <div id="pet">
+    <span class="shadow"></span>
+    <div class="character">
+      <div class="c-antenna"><i class="c-light"></i></div>
+      <div class="c-head">
+        <span class="c-ear l"></span><span class="c-ear r"></span>
+        <div class="c-eye l"><i></i></div><div class="c-eye r"><i></i></div>
+        <span class="c-blush l"></span><span class="c-blush r"></span>
+        <div class="c-lid l"></div><div class="c-lid r"></div>
+        <span class="c-mouth"></span>
+      </div>
+      <div class="c-body">
+        <div class="c-belly"></div>
+        <span class="c-arm l"></span><span class="c-arm r"></span>
+      </div>
+      <span class="c-foot"></span>
+    </div>
+    <div class="orb"><i class="o-core"></i></div>
+    <div class="dot"><i></i></div>
+  </div>
+</div>
+<nav class="dock" aria-label="EDITH pet controls">
+  <button id="retry" type="button" title="Retry connection">↻</button>
+  <button id="textBtn" type="button" title="Type a message">✎</button>
+  <button id="mic" type="button" title="Hold to talk">◉</button>
+  <button id="styleBtn" type="button" title="Change look">◎</button>
+  <button id="soundBtn" type="button" title="Read replies aloud" aria-pressed="false">♪</button>
+  <button id="closeBtn" type="button" title="Close EDITH Pet">✕</button>
+</nav>
+<div id="styleMenu" class="style-menu" hidden>
+  <button type="button" data-style="character">PET</button>
+  <button type="button" data-style="orb">ORB</button>
+  <button type="button" data-style="dot">DOT</button>
+</div>
+<div class="panel" hidden>
+  <label id="wsWrap" class="ws-wrap" hidden>WORKSPACE<select id="ws"></select></label>
+  <textarea id="input" rows="2" maxlength="20000" placeholder="Ask EDITH…"></textarea>
+  <button id="send" type="button" aria-label="Send message">↑</button>
+</div>
+<p id="hint" class="hint"></p>
+</div>
+<script src="/pet/pet.js"></script></body></html>

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "qwen2.5-coder:3b",
+  "provider": "Ollama",
+  "source": "qwen2.5-coder:3b",
+  "license": "Apache-2.0",
+  "deployment_id": "ollama:f72c60cabf62",
+  "quantization": "Ollama packaged quantization",
+  "context_size": 4096,
+  "generation": {
+    "temperature": 0.2,
+    "stream": false
+  },
+  "capabilities": ["text", "json", "english", "bahasa_melayu", "mixed_language"],
+  "hardware_target": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_bytes": 4294967296,
+    "one_heavy_model_at_a_time": true
+  },
+  "bakeoff_eligibility": {
+    "offline": true,
+    "provider": "ollama",
+    "minimum_context": 4096,
+    "fixture_suite": "bilingual-v1-agent"
+  },
+  "limitations": [
+    "This manifest records the local deployment identity, not an independently verified upstream weight hash.",
+    "Measured performance must be read from versioned bake-off reports."
+  ]
+}

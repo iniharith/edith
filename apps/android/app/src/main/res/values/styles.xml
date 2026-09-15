@@ -1,0 +1,11 @@
+<resources>
+    <color name="edith_background">#131314</color>
+    <style name="Theme.Edith" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/edith_background</item>
+        <item name="android:statusBarColor">@color/edith_background</item>
+        <item name="android:navigationBarColor">@color/edith_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#A8C7FA</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

@@ -1,0 +1,46 @@
+/* Keep conversations available in both display modes. */
+body:not(.chat-view) #transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 860px;
+  max-height: 240px;
+  overflow: auto;
+  margin: 18px auto;
+  padding: 12px;
+}
+body:not(.chat-view) .message { white-space: pre-wrap; overflow-wrap: anywhere; }
+body:not(.chat-view) .welcome { text-align: center; }
+#taskState { white-space: normal; }
+#coreStatus { max-width: 65%; text-align: right; }
+#hudView:checked{accent-color:#77caff}
+/* The central E is a status indicator: blue ready, amber work, red fault. */
+body[data-edith-status="ready"] .orb{--status:#7bd0ff}
+body[data-edith-status="starting"] .orb{--status:#ffe08a;animation:pulse 1.4s ease-in-out infinite}
+body[data-edith-status="thinking"] .orb{--status:#ffbe63;animation:pulse .8s ease-in-out infinite}
+body[data-edith-status="solving"] .orb{--status:#ff7f5f;animation:pulse .55s ease-in-out infinite}
+body[data-edith-status="approval"] .orb,body[data-edith-status="input"] .orb{--status:#e2b7ff}
+body[data-edith-status="error"] .orb,body[data-edith-status="lost"] .orb,body[data-edith-status="stopped"] .orb{--status:#ff526c}
+body[data-edith-status] .orb{border-color:color-mix(in srgb,var(--status) 75%,white);background:radial-gradient(circle,color-mix(in srgb,var(--status) 30%,transparent),transparent 70%);box-shadow:0 0 42px color-mix(in srgb,var(--status) 55%,transparent)}
+body[data-edith-status] .core-glyph{text-shadow:0 0 28px var(--status);color:var(--status)}
+/* Let the HUD occupy the whole app window without a colored outer frame. */
+body:not(.chat-view) .hud-frame{width:100%;min-height:calc(100dvh - 180px);border-color:transparent;box-shadow:none;border-radius:0}
+/* Circular suit-diagnostic composition for the live HUD. */
+body[data-edith-status="ready"]{--signal:#81d9f4}body[data-edith-status="starting"]{--signal:#9dbbff}body[data-edith-status="thinking"]{--signal:#e1b4ff}body[data-edith-status="solving"]{--signal:#ffbf7c}body[data-edith-status="approval"],body[data-edith-status="input"]{--signal:#ffe29c}body[data-edith-status="error"],body[data-edith-status="lost"],body[data-edith-status="stopped"]{--signal:#ff8d97}
+body:not(.chat-view) .hud-frame{grid-template-columns:minmax(190px,1fr) minmax(360px,1.55fr) minmax(190px,1fr);gap:0;max-width:1500px;margin:0 auto;position:relative;background:radial-gradient(circle at 50% 48%,#132d3c33,transparent 35%)}
+body:not(.chat-view) .hud-frame:before{display:block;left:50%;top:8%;bottom:8%;width:1px;border:0;background:linear-gradient(transparent,var(--signal,#81d9f4),transparent);opacity:.18;transform:translateX(-50%)}
+body:not(.chat-view) .hud-frame:after{display:block;top:50%;left:8%;right:8%;bottom:auto;width:auto;height:1px;border:0;background:linear-gradient(90deg,transparent,var(--signal,#81d9f4),transparent);opacity:.18;transform:translateY(-50%)}
+body:not(.chat-view) .core{z-index:2;margin:0 10px;min-height:470px;background:radial-gradient(circle at center,#102f4044,transparent 67%);border:0;clip-path:none}
+body:not(.chat-view) .core:before{content:"";position:absolute;inset:7%;border:1px solid color-mix(in srgb,var(--signal,#81d9f4) 38%,transparent);border-radius:50%;animation:hud-spin 36s linear infinite}
+body:not(.chat-view) .core:after{content:"";position:absolute;inset:12%;border:1px dashed color-mix(in srgb,var(--signal,#81d9f4) 30%,transparent);border-radius:50%;animation:hud-spin-reverse 24s linear infinite}
+body:not(.chat-view) .orb{width:190px;height:190px;z-index:2}
+body:not(.chat-view) .orb:before{content:"";position:absolute;inset:-34px;border:1px solid color-mix(in srgb,var(--signal,#81d9f4) 32%,transparent);border-radius:50%;box-shadow:0 0 0 15px color-mix(in srgb,var(--signal,#81d9f4) 7%,transparent),0 0 0 30px color-mix(in srgb,var(--signal,#81d9f4) 4%,transparent)}
+body:not(.chat-view) .sensory,body:not(.chat-view) .operations{z-index:3;min-height:400px;background:linear-gradient(135deg,#06152299,#102b3b44);backdrop-filter:blur(8px);transform:none;border-color:color-mix(in srgb,var(--signal,#81d9f4) 27%,transparent);clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+body:not(.chat-view) .sensory:before,body:not(.chat-view) .operations:before{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--signal,#81d9f4) 12%,transparent);pointer-events:none;clip-path:inherit}
+body:not(.chat-view) .panel:after{background:var(--signal,#81d9f4);box-shadow:0 0 12px var(--signal,#81d9f4)}
+body:not(.chat-view) .radar{width:190px;height:190px;background:repeating-radial-gradient(circle,transparent 0 28px,color-mix(in srgb,var(--signal,#81d9f4) 16%,transparent) 29px 30px),linear-gradient(90deg,transparent 49.5%,color-mix(in srgb,var(--signal,#81d9f4) 35%,transparent) 50%,transparent 50.5%),linear-gradient(transparent 49.5%,color-mix(in srgb,var(--signal,#81d9f4) 35%,transparent) 50%,transparent 50.5%)}
+body[data-edith-status="thinking"] .core:before,body[data-edith-status="solving"] .core:before{animation-duration:8s}
+body[data-edith-status="solving"] .core:after{animation-duration:5s}
+body[data-edith-status="starting"] .core:before{animation-duration:2.5s}
+@keyframes hud-spin{to{transform:rotate(360deg)}}@keyframes hud-spin-reverse{to{transform:rotate(-360deg)}}
+@media(max-width:800px){body:not(.chat-view) .hud-frame{grid-template-columns:1fr;min-height:0}.hud-frame:before,.hud-frame:after{display:none}body:not(.chat-view) .core{min-height:420px}.sensory,.operations{min-height:250px!important}}

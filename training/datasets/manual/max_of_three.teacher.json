@@ -1,0 +1,19 @@
+{
+  "task_id": "synthetic-python-max-of-three-v1",
+  "final_answer": "Implemented max_of_three using Python's max function. The supplied assertions pass.",
+  "proposed_plan": ["Inspect the starter function", "Return the maximum value", "Run the supplied test"],
+  "tool_calls": [
+    {"name": "read_file", "arguments": {"path": "solution.py"}},
+    {"name": "replace_text", "arguments": {"path": "solution.py", "old": "    raise NotImplementedError", "new": "    return max(a, b, c)"}},
+    {"name": "run_command", "arguments": {"program": "python", "args": ["test_solution.py"]}}
+  ],
+  "patch": "--- a/solution.py\n+++ b/solution.py\n@@\n-    raise NotImplementedError\n+    return max(a, b, c)\n",
+  "files": {"solution.py": "def max_of_three(a, b, c):\n    return max(a, b, c)\n"},
+  "test_commands": [["python", "test_solution.py"]],
+  "corrections": [],
+  "final_verified_result": "test_solution.py exited with code 0 and printed 3 tests passed.",
+  "concise_reasoning_summary": "The built-in max function directly returns the greatest of the three arguments.",
+  "metadata": {"teacher_name": "GPT-5.6 Luna Fast", "date": "2026-09-04", "prompt_version": "observable-coding-v1", "task_identifier": "synthetic-python-max-of-three-v1", "repository_identifier": "synthetic:max-of-three-v1", "model_settings": {}},
+  "provenance": "Synthetic task authored for the EDITH pipeline and manually verified in an OpenCode teacher session.",
+  "source_license": "CC0-1.0 synthetic fixture"
+}

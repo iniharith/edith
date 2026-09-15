@@ -1,0 +1,22 @@
+{
+  "dataset_version": "verified-trajectories-v1",
+  "counts": {
+    "train": 800
+  },
+  "retained_records": 716,
+  "new_records": 84,
+  "human_approval_required": true,
+  "individual_human_review": false,
+  "training_authorization": "explicit_user_request_2026-09-08",
+  "status": "draft_requires_token_length_and_overlap_audit",
+  "sha256": {
+    "train.jsonl": "327a7031e7c8f979e4dc9fb5f34b4b286e7e46bf016c419bacd9ed067befde44"
+  },
+  "new_target_actions": {
+    "read_file": 24,
+    "run_command": 24,
+    "replace_text": 12,
+    "verify_changes": 12,
+    "final": 12
+  }
+}

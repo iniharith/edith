@@ -1,0 +1,250 @@
+====================================================================
+ EDITH - SETUP & INSTALL GUIDE
+ Local-first bilingual (English / Bahasa Melayu) coding assistant
+====================================================================
+
+This file lives in the EDITH project folder:
+
+    C:\Users\ROG\Documents\edith\SETUP-AND-INSTALL.txt
+
+Everything runs locally on your machine. EDITH does not need Ollama,
+a cloud API, or a remote model server at runtime.
+
+
+--------------------------------------------------------------------
+1) PREREQUISITES
+--------------------------------------------------------------------
+
+- Windows 10/11 64-bit (PowerShell 5.1 or newer)
+- Python 3.12 or 3.13 (project requires >=3.12, <3.14)
+- Recommended: an NVIDIA GPU with >=4 GB VRAM (your machine: RTX 3050
+  Laptop 4 GB). Without a GPU everything still works on CPU, slower.
+- ~75 GB free disk space for models, datasets and adapters.
+- Git (optional, only for `git_inspect` / git-aware workspaces).
+- Playwright browsers only if you install the `automation` extra.
+
+========================================================================
+ QUICK INSTALL
+========================================================================
+
+Open PowerShell in the project folder:
+
+    C:\Users\ROG\Documents\edith> Set-ExecutionPolicy -Scope Process Bypass
+
+  1.  Create the virtual environment and install EDITH:
+
+        .\INSTALL-EDITH.ps1
+
+      This creates .venv, installs the package in editable mode and the
+      base training/runtime dependencies.
+
+  2.  Check the locally trained EDITH base checkpoint / model:
+
+        .\SETUP-LOCAL-MODEL.ps1
+
+      This script verifies the local model files exist. It never
+      downloads or starts a model server; it FAILS until the checkpoint
+      is present. Expected on disk:
+        models\base\gemma-4-E2B-it\        (base model, from prior setup)
+        models\adapters\edith-v0.8\        (trained LoRA adapter)
+
+  3.  (Optional) Voice - push-to-talk with local speech recognition
+      and Windows SAPI speech synthesis:
+
+        .\INSTALL-EDITH-VOICE.ps1
+        .\SETUP-VOICE-MODEL.ps1
+
+  4.  (Optional) Semantic retrieval - multilingual embedding model
+      through ONNX Runtime on CPU:
+
+        .\INSTALL-EDITH-RAG.ps1
+        .\SETUP-EMBEDDING-MODEL.ps1
+
+  5.  Verify the install:
+
+        & .\.venv\Scripts\python.exe -m pytest
+        & .\.venv\Scripts\edith-bilingual-eval.exe --track reference
+
+
+--------------------------------------------------------------------
+2) WHICH MODEL/ADAPTER IS USED
+--------------------------------------------------------------------
+
+Runtime model is the standalone "edith" student
+(standalone_torch backend, model_loader = "multimodal"):
+
+  Base model ........ models\base\gemma-4-E2B-it
+                       (Apache-2.0 Gemma 4 ~2B instruction-tuned)
+  Active adapter .... models\adapters\edith-v0.13  (default; promoted 2026-09-08)
+                       The previous default edith-gemma4-e2b-v0.1 remains
+                       available for rollback in models\adapters\.
+
+To point EDITH at a freshly trained adapter (e.g. edith-v0.8):
+
+  $env:EDITH_GEMMA_ADAPTER_PATH = "C:\Users\ROG\Documents\edith\models\adapters\edith-v0.8"
+  $env:EDITH_GEMMA_BASE_PATH    = "C:\Users\ROG\Documents\edith\models\base\gemma-4-E2B-it"
+
+Optional runtime knobs:
+
+  $env:EDITH_GEMMA_DEVICE       = "hybrid"   # cpu, auto, or hybrid
+  $env:EDITH_GEMMA_MAX_TOKENS   = "512"      # decoding budget (eval uses 192)
+
+
+--------------------------------------------------------------------
+3) LAUNCH & USE
+--------------------------------------------------------------------
+
+Plain terminal chat against an approved project:
+
+    .\LAUNCH-EDITH.ps1 "C:\path\to\project"
+
+One-shot request:
+
+    .\LAUNCH-EDITH.ps1 "C:\path\to\project" "Inspect this project and run its tests"
+
+Vision request (image path is relative to the workspace):
+
+    $env:EDITH_WORKSPACES = "C:\path\to\project"
+    & .\.venv\Scripts\edith.exe --workspace $env:EDITH_WORKSPACES `
+        --image "screenshots\error.png" "Explain this error"
+
+Local API service (loopback only, 127.0.0.1:8765):
+
+    .\START-EDITH-SERVER.ps1 "C:\path\to\project"
+
+    POST /v1/chat  with bearer token from data\api-token.dpapi.
+    Reveal token locally:  & .\.venv\Scripts\edith-token.exe
+
+Floating desktop pet (talks to the same local service):
+
+    .\LAUNCH-EDITH-PET.ps1        # 3 looks, push-to-talk, text replies
+    See apps\pet\README.md for building the UI.
+
+Repository map / symbol / semantic search:
+
+    $env:EDITH_WORKSPACES = "C:\path\to\project"
+    & .\.venv\Scripts\edith-index.exe map --workspace $env:EDITH_WORKSPACES
+    & .\.venv\Scripts\edith-index.exe symbols MyClass --workspace $env:EDITH_WORKSPACES
+    & .\.venv\Scripts\edith-index.exe search "failing parser" --workspace $env:EDITH_WORKSPACES
+
+Encrypted personal memory (only ever changed by explicit commands):
+
+    & .\.venv\Scripts\edith-memory.exe add "I prefer pytest" --kind preference
+    & .\.venv\Scripts\edith-memory.exe list --workspace $env:EDITH_WORKSPACES
+    & .\.venv\Scripts\edith-memory.exe correct <ID> --text "..."
+    & .\.venv\Scripts\edith-memory.exe delete <ID>
+
+Push-to-talk voice (explicit opt-in each turn):
+
+    & .\.venv\Scripts\edith-voice.exe devices
+    & .\.venv\Scripts\edith-voice.exe voices
+    & .\.venv\Scripts\edith-voice.exe listen --workspace $env:EDITH_WORKSPACES --allow-microphone
+
+Bilingual evaluation suite:
+
+    & .\.venv\Scripts\edith-bilingual-eval.exe --track reference
+
+Registered model candidates bake-off:
+
+    & .\.venv\Scripts\edith-bakeoff.exe
+
+
+--------------------------------------------------------------------
+4) CONFIGURATION (ENVIRONMENT VARIABLES)
+--------------------------------------------------------------------
+
+  EDITH_MODEL                    standalone model name, default "edith"
+  EDITH_MODEL_BACKEND            default "standalone_torch"
+  EDITH_MODEL_PATH               local EDITH checkpoint path
+  EDITH_MAX_STEPS                agent step budget, default 8, max 16
+  EDITH_COMMAND_TIMEOUT          command timeout seconds, default 120
+  EDITH_WORKSPACES               approved paths, Windows ";" separated
+  EDITH_DATA_DIR                 private data directory
+  EDITH_GEMMA_BASE_PATH          base model directory
+  EDITH_GEMMA_ADAPTER_PATH       trained adapter directory
+  EDITH_GEMMA_DEVICE             cpu | auto | hybrid
+  EDITH_GEMMA_MAX_TOKENS         default 512
+  EDITH_EMBEDDING_MODEL_PATH     local ONNX embedding model directory
+  EDITH_SEMANTIC_RETRIEVAL       true/false, default true
+  EDITH_PERSONAL_MEMORY          true/false, default true
+  EDITH_INTERACTION_HISTORY      opt-in plaintext chat history, default false
+  EDITH_VOICE_ENABLED            default false
+  EDITH_MICROPHONE_ALLOWED       default false
+  EDITH_STT_MODEL_PATH           local Faster-Whisper model directory
+  EDITH_WAKE_PHRASE_ENABLED      require "EDITH" prefix
+  EDITH_TRANSCRIPT_RETENTION     none (default) | local
+  EDITH_TTS_VOICE                exact Windows SAPI voice name
+  EDITH_TTS_RATE                 -10 .. 10
+  EDITH_ALLOW_REMOTE_PERSONAL_MEMORY  default false
+
+
+--------------------------------------------------------------------
+5) TRAINING PIPELINE (OPTIONAL, FOR ADAPTER AUTHORS)
+--------------------------------------------------------------------
+
+  & .\.venv\Scripts\edith-pipeline.exe registry
+  & .\.venv\Scripts\edith-pipeline.exe demo --approve-synthetic --version v0.1.0
+  & .\.venv\Scripts\edith-pipeline.exe train-dry-run --version v0.1.0
+  & .\.venv\Scripts\edith-pipeline.exe evaluate --student edith --task clamp
+
+Forced Lightweight Adapter (QLoRA) training a NEW candidate:
+
+  $env:EDITH_GEMMA_DEVICE = "hybrid"
+  $env:OMP_NUM_THREADS = "2"; $env:MKL_NUM_THREADS = "2"
+  $env:HF_DEACTIVATE_ASYNC_LOAD = "1"
+  & .\.venv\Scripts\python.exe -m edith.training.train_lora `
+      --student edith `
+      --dataset training/datasets/generated\v0.10.0 `
+      --adapter edith-v0.9 `
+      --output models/adapters/edith-v0.9 `
+      --method qlora --sequence-length 1024 `
+      --batch-size 1 --gradient-accumulation 8 `
+      --gradient-checkpointing --epochs 2 --learning-rate 5e-5
+
+Evaluate a candidate (greedy, matched 192-token config):
+
+  $env:EDITH_GEMMA_MAX_TOKENS = "192"
+  & .\.venv\Scripts\python.exe training\practical\evaluate_current.py v08
+
+
+--------------------------------------------------------------------
+6) SECURITY BOUNDARY (IMPORTANT)
+--------------------------------------------------------------------
+
+- File tools resolve paths and reject traversal outside the approved
+  workspace. Commands run WITHOUT a shell; package install, publishing,
+  deployment, authentication, inline Python and broad PowerShell are
+  blocked. No cloud fallback, telemetry, remote binding, or unrestricted
+  shell.
+- Running tests / build scripts still executes project code with your
+  Windows account permissions. No OS-level sandbox yet, so only approve
+  workspaces whose code you trust.
+
+
+--------------------------------------------------------------------
+7) TROUBLESHOOTING
+--------------------------------------------------------------------
+
+"checkpoint does not exist from SETUP-LOCAL-MODEL"  -> run a base-model
+  setup download first, or set EDITH_GEMMA_BASE_PATH/ADAPTER_PATH.
+
+Out of memory during training/infer  -> use EDITH_GEMMA_DEVICE=hybrid,
+  shrink EDITH_GEMMA_MAX_TOKENS, or OMP_NUM_THREADS=2.
+
+GPU not used  -> verify                       & nvidia-smi
+                torch sees CUDA               & .\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available())"
+
+Tests fail on test_server.py  -> known pre-existing failures unrelated
+  to runtime; the rest of the suite passes.
+
+Port conflict on 8765  -> check nothing else listens on 127.0.0.1:8765.
+
+Full install healthcheck:
+
+  & .\.venv\Scripts\python.exe -c "from edith.config import get_config as g; print(g())"
+
+====================================================================
+ Model registry snapshot:  models\registry.toml
+ Runtime tools definition: src\edith\tools\workspace.py
+ Hardware tested on:        RTX 3050 Laptop 4 GB VRAM, 16 GB RAM
+====================================================================

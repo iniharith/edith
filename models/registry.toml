@@ -1,0 +1,192 @@
+schema_version = 1
+
+[[models]]
+name = "edith"
+provider = "standalone_torch"
+endpoint = ""
+model_path = "models/edith/edith-v2/checkpoint.pt"
+role = "student"
+license = "Apache-2.0"
+context_length = 4096
+input_capabilities = ["text", "image", "english", "bahasa_melayu", "mixed_language"]
+output_capabilities = ["text", "json", "english", "bahasa_melayu"]
+cost_per_million_tokens = 0.0
+privacy_classification = "local_private"
+offline_available = true
+checksum = "ollama:1a438fab1414"
+requests_per_minute = 30
+concurrent_requests = 1
+configuration = { temperature = 0.0, num_ctx = 1024, standalone = true, base_model = "Iniharith/gemma-4-E2B-it", training_base_path = "models/base/gemma-4-E2B-it", model_loader = "multimodal" }
+prompt_format = "edith_json_v1"
+
+[[models]]
+name = "qwen2.5-coder:3b"
+provider = "ollama"
+endpoint = "http://127.0.0.1:11434/v1"
+model_path = ""
+role = "student"
+license = "Apache-2.0"
+context_length = 4096
+input_capabilities = ["text", "english", "bahasa_melayu", "mixed_language", "json"]
+output_capabilities = ["text", "json", "english", "bahasa_melayu"]
+cost_per_million_tokens = 0.0
+privacy_classification = "local_private"
+offline_available = true
+checksum = "ollama:f72c60cabf62"
+requests_per_minute = 30
+concurrent_requests = 1
+configuration = { temperature = 0.2, num_ctx = 4096, bakeoff_candidate = true }
+prompt_format = "openai_chat_json"
+
+[[models]]
+name = "qwen2.5-coder-3b-teacher"
+provider = "ollama"
+endpoint = "http://127.0.0.1:11434/v1"
+model_path = ""
+role = "teacher"
+license = "Apache-2.0"
+context_length = 4096
+input_capabilities = ["text", "english", "bahasa_melayu", "mixed_language", "json"]
+output_capabilities = ["text", "json", "patch", "tool_calls"]
+cost_per_million_tokens = 0.0
+privacy_classification = "local_private"
+offline_available = true
+checksum = "ollama:f72c60cabf62"
+requests_per_minute = 10
+concurrent_requests = 1
+configuration = { base_model = "qwen2.5-coder:3b", teacher_only = true }
+prompt_format = "observable_demonstration_v1"
+
+[[models]]
+name = "gemma4-local-teacher"
+provider = "ollama"
+endpoint = "http://127.0.0.1:11434/v1"
+model_path = ""
+role = "teacher"
+license = "provider-model-license-required"
+context_length = 0
+input_capabilities = ["text", "english", "bahasa_melayu", "mixed_language", "json"]
+output_capabilities = ["text", "json", "patch", "tool_calls"]
+cost_per_million_tokens = 0.0
+privacy_classification = "local_private"
+offline_available = true
+checksum = ""
+requests_per_minute = 0
+concurrent_requests = 1
+configuration = { base_model = "gemma4", teacher_only = true, availability = "disabled-until-installed" }
+prompt_format = "observable_demonstration_v1"
+enabled = false
+
+[[models]]
+name = "gpt-5.6-luna-fast-manual"
+provider = "manual_import"
+endpoint = ""
+model_path = ""
+role = "teacher"
+license = "authorized-output-only"
+context_length = 0
+input_capabilities = ["text", "image"]
+output_capabilities = ["text", "tool_calls", "patch"]
+cost_per_million_tokens = 0.0
+privacy_classification = "manual_review_required"
+offline_available = false
+checksum = ""
+requests_per_minute = 0
+concurrent_requests = 0
+configuration = { access = "OpenCode session only", automatic_calls = false }
+prompt_format = "observable_demonstration_v1"
+
+[[models]]
+name = "deterministic-critic"
+provider = "mock"
+endpoint = ""
+model_path = ""
+role = "critic"
+license = "internal-test-fixture"
+context_length = 4096
+input_capabilities = ["text", "test_results"]
+output_capabilities = ["json"]
+cost_per_million_tokens = 0.0
+privacy_classification = "synthetic_only"
+offline_available = true
+checksum = "builtin:v1"
+requests_per_minute = 1000
+concurrent_requests = 1
+configuration = { deterministic = true }
+prompt_format = "structured_review_v1"
+
+[[models]]
+name = "deterministic-judge"
+provider = "mock"
+endpoint = ""
+model_path = ""
+role = "judge"
+license = "internal-test-fixture"
+context_length = 4096
+input_capabilities = ["text", "reviews", "test_results"]
+output_capabilities = ["json"]
+cost_per_million_tokens = 0.0
+privacy_classification = "synthetic_only"
+offline_available = true
+checksum = "builtin:v1"
+requests_per_minute = 1000
+concurrent_requests = 1
+configuration = { deterministic = true }
+prompt_format = "quality_rubric_v1"
+
+[[models]]
+name = "faster-whisper-base-local"
+provider = "faster_whisper"
+endpoint = ""
+model_path = "models/voice/faster-whisper-base"
+role = "specialist"
+license = "MIT code; Whisper model weights MIT"
+context_length = 0
+input_capabilities = ["audio", "english", "bahasa_melayu", "multilingual"]
+output_capabilities = ["text", "language", "confidence"]
+cost_per_million_tokens = 0.0
+privacy_classification = "local_private_no_raw_retention"
+offline_available = true
+checksum = "sha256:d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9"
+requests_per_minute = 0
+concurrent_requests = 1
+configuration = { device = "cpu", compute_type = "int8", sample_rate = 16000 }
+prompt_format = "audio_transcription"
+
+[[models]]
+name = "windows-sapi-local"
+provider = "windows_sapi"
+endpoint = ""
+model_path = ""
+role = "specialist"
+license = "Windows system component"
+context_length = 0
+input_capabilities = ["text"]
+output_capabilities = ["audio"]
+cost_per_million_tokens = 0.0
+privacy_classification = "local_private"
+offline_available = true
+checksum = "system-managed"
+requests_per_minute = 0
+concurrent_requests = 1
+configuration = { engine = "System.Speech.Synthesis", rate = 0 }
+prompt_format = "plain_text"
+
+[[models]]
+name = "multilingual-minilm-l12-v2-onnx"
+provider = "onnxruntime"
+endpoint = ""
+model_path = "models/embeddings/multilingual-minilm-l12-v2"
+role = "specialist"
+license = "Apache-2.0"
+context_length = 128
+input_capabilities = ["text", "english", "bahasa_melayu", "multilingual", "code"]
+output_capabilities = ["embedding"]
+cost_per_million_tokens = 0.0
+privacy_classification = "local_private"
+offline_available = true
+checksum = "sha256:98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f"
+requests_per_minute = 0
+concurrent_requests = 1
+configuration = { device = "cpu", dimension = 384, quantization = "QUInt8 AVX2", pooling = "mean" }
+prompt_format = "raw_text_embedding"

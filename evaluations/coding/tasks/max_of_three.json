@@ -1,0 +1,11 @@
+{
+  "id": "synthetic-python-max-of-three-v1",
+  "task": "Implement max_of_three(a, b, c) in solution.py and return the greatest value.",
+  "language": "python",
+  "repository_context": "Synthetic repository containing solution.py and test_solution.py.",
+  "starter_files": {"solution.py": "def max_of_three(a, b, c):\n    raise NotImplementedError\n"},
+  "test_files": {"test_solution.py": "from solution import max_of_three\nassert max_of_three(1, 3, 2) == 3\nassert max_of_three(-1, -4, -2) == -1\nassert max_of_three(5, 5, 2) == 5\nprint('3 tests passed')\n"},
+  "test_command": ["python", "test_solution.py"],
+  "success_criteria": ["All three executable assertions pass", "Only solution.py changes"],
+  "split": "train"
+}
