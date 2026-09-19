@@ -23,3 +23,5 @@ python -m scripts.pretrain --shards outputs/shards/shards.json --steps 2 --seque
 The repository documentation corpus is only a pipeline validation dataset; it is far too small for useful language pretraining.
 
 For the first external development corpus, run `python -m scripts.fetch_wikitext2`. WikiText-2 is recorded as CC BY-SA with source URL, archive SHA-256, and an attribution/share-alike review note. It is useful for pipeline validation but remains far too small to fully train the 200M model.
+
+Generate locally from a checkpoint with `python -m scripts.generate --checkpoint outputs/wikitext2-200m.pt --tokenizer outputs/wikitext2-tokenizer.json --prompt "EDITH"`. Early checkpoints will produce incoherent text; generation is a mechanical validation until training loss and independent evaluations improve substantially.

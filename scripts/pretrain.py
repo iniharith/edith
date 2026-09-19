@@ -53,7 +53,7 @@ def main() -> None:
     if len(ids) < required: ids = (ids * (required // max(1, len(ids)) + 1))[:required]
     spec = PROFILES[args.profile]; torch.manual_seed(42)
     model = build_model(spec).to("cuda", dtype=torch.bfloat16)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, foreach=False)
     target = Path(args.output); completed_steps = 0
     if args.resume:
         if not target.is_file(): raise SystemExit("resume checkpoint does not exist")
@@ -71,7 +71,7 @@ def main() -> None:
             logits = model(batch[:, :-1])
             loss = torch.nn.functional.cross_entropy(logits.reshape(-1, spec.vocab_size), batch[:, 1:].reshape(-1))
             (loss / args.gradient_accumulation).backward(); total += float(loss.detach())
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); optimizer.step(); losses.append(total / args.gradient_accumulation)
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, foreach=False); optimizer.step(); losses.append(total / args.gradient_accumulation)
     model.eval(); validation_source = validation_ids if validation_ids is not None and len(validation_ids) > 16 else ids
     validation_length = min(args.validation_tokens, max(16, len(validation_source) - 1), spec.max_sequence_length)
     validation = torch.tensor(np.asarray(validation_source[-validation_length - 1:], dtype=np.int64), device="cuda").unsqueeze(0)

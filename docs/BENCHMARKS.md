@@ -28,3 +28,7 @@ The same development corpus was converted into deterministic `uint32` train and 
 ## 2026-09-19 — WikiText-2 development run
 
 The Salesforce WikiText-2 raw dataset was downloaded from its maintained repository with CC BY-SA 3.0/GFDL provenance and per-source SHA-256 hashes. A new EDITH tokenizer produced 2,198,278 training tokens and 115,698 validation tokens. Ten 200M-model BF16 steps at sequence length 256 reduced sampled training loss from 10.6875 to 8.3125; validation loss was 8.6875 (perplexity 5,928). This short run demonstrates learning on real data but is not a trained release model.
+
+Training resumed with sequence length 128 and memory-conservative AdamW/gradient clipping (`foreach=False`) to step 30. Validation loss reached 8.5625 (perplexity 5,232). Subsequent processes encountered Windows/WDDM CUDA allocation instability while many desktop GPU applications were active; the step-30 checkpoint remained intact. Long unattended runs should use WSL2/Linux or a dedicated session with GPU-heavy desktop applications closed.
+
+Local generation was also validated. Because CUDA multinomial allocation failed under WDDM, model logits remain GPU-accelerated while top-k sampling runs on CPU. The 30-step model remains linguistically incoherent, as expected at this training stage.
