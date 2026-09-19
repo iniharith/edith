@@ -8,6 +8,8 @@ from edith.planning.decomposer import DeterministicPlanner
 from edith.verification.contracts import Verifier
 from edith.web.research import WebResearcher
 from edith.tools.executor import SafeToolExecutor
+from edith.tools.registry import ToolRegistry
+from edith.tools.builtins import register_builtins
 
 @dataclass
 class EdithRuntime:
@@ -17,6 +19,12 @@ class EdithRuntime:
     planner: DeterministicPlanner = field(default_factory=DeterministicPlanner)
     verifier: Verifier = field(default_factory=Verifier)
     tools: SafeToolExecutor | None = None
+
+    @classmethod
+    def with_builtins(cls, workspace: str, audit_path: str) -> "EdithRuntime":
+        registry = ToolRegistry()
+        register_builtins(registry, workspace)
+        return cls(tools=SafeToolExecutor(registry, audit_path))
 
     def handle(self, user_input: str) -> TaskState:
         state = TaskState(user_input=user_input)
@@ -58,6 +66,12 @@ class EdithRuntime:
         state.tool_calls.append({"tool": name, "arguments": arguments})
         state.tool_results.append({"tool": name, "success": result.success, "error": result.error})
         return {"success": result.success, "value": result.value, "error": result.error}
+
+    def resume_action(self, state: TaskState, tool: str, arguments: dict, approved: bool = False) -> TaskState:
+        result = self.execute_tool(state, tool, arguments, approved)
+        state.final_response = "Action completed." if result["success"] else f"Action was not completed: {result['error']}"
+        state.status = TaskStatus.COMPLETED if result["success"] else TaskStatus.FAILED
+        return self._save(state, state.final_response)
 
     def _format_research(self, research) -> str:
         if not research.citations:
