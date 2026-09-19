@@ -22,5 +22,7 @@ class ToolRegistry:
             self._handlers[spec.name] = handler
     def spec(self, name: str) -> ToolSpec:
         return self._specs[name]
+    def handler(self, name: str) -> Callable[..., Any] | None:
+        return self._handlers.get(name)
     def names(self) -> tuple[str, ...]:
         return tuple(sorted(self._specs))
