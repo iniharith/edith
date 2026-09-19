@@ -14,6 +14,10 @@ class ExperienceRecord:
     experience_id: str = field(default_factory=lambda: str(uuid4()))
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
+    def to_memory_record(self):
+        from edith.memory.records import MemoryRecord
+        return MemoryRecord("episodic", {"task_id": self.task_id, "actions": self.actions, "observations": self.observations, "outcome": self.outcome, "failures": self.failures, "lessons": self.lessons}, reviewed=self.reviewed)
+
     def promote_to_skill(self, name: str) -> dict:
         if not self.reviewed or not self.lessons or self.failures:
             raise ValueError("only reviewed successful experiences can become skills")
