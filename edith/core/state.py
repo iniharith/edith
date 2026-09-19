@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from enum import StrEnum
 from typing import Any
 from uuid import uuid4
+import json
 
 class TaskStatus(StrEnum):
     CREATED = "created"
@@ -45,3 +46,12 @@ class TaskState:
         if not 0.0 <= observation.confidence <= 1.0:
             raise ValueError("observation confidence must be between 0 and 1")
         self.observations.append(observation)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"task_id": self.task_id, "user_input": self.user_input, "status": self.status.value,
+                "goals": self.goals, "observations": [observation.__dict__ for observation in self.observations],
+                "proposals": [proposal.__dict__ for proposal in self.proposals], "citations": self.citations,
+                "errors": self.errors, "metadata": self.metadata, "created_at": self.created_at}
+
+    def to_json(self) -> str:
+        return json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True)
