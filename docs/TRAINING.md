@@ -7,3 +7,5 @@ Every dataset must have a source URL, license, content hash, and completed revie
 Hardware requirements are intentionally not finalized: they depend on sequence length, vocabulary, dataset size, precision, batch strategy, and the selected 0.6B–1.7B target. The 4B limit is a hard ceiling, not a current training commitment.
 
 `model.smoke.RandomInitSmokeModel` only validates seeded random initialization and reproducibility with 16 toy weights. It is not EDITH's production model and must not be described as one.
+
+The first real profile is `edith-200m`: 12 layers, hidden size 1024, 16 query heads, 4 key/value heads, and SwiGLU width 2816. Use `python -m scripts.benchmark_training --profile edith-200m --steps 1 --sequence-length 64` for a bounded CUDA smoke benchmark. This command does not start corpus pretraining.
