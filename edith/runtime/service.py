@@ -7,6 +7,7 @@ from edith.memory.store import JsonlMemoryStore
 from edith.planning.decomposer import DeterministicPlanner
 from edith.verification.contracts import Verifier
 from edith.web.research import WebResearcher
+from edith.tools.executor import SafeToolExecutor
 
 @dataclass
 class EdithRuntime:
@@ -15,6 +16,7 @@ class EdithRuntime:
     executive: ExecutiveController = field(default_factory=ExecutiveController)
     planner: DeterministicPlanner = field(default_factory=DeterministicPlanner)
     verifier: Verifier = field(default_factory=Verifier)
+    tools: SafeToolExecutor | None = None
 
     def handle(self, user_input: str) -> TaskState:
         state = TaskState(user_input=user_input)
@@ -36,6 +38,8 @@ class EdithRuntime:
             research = self.web.research(user_input)
             state.citations = [citation.__dict__ for citation in research.citations]
             state.metadata["research_warnings"] = list(research.warnings)
+            state.metadata["citation_count"] = len(research.citations)
+            state.metadata["evidence_verified"] = research.sufficient_evidence
             if not research.sufficient_evidence:
                 state.safety_flags.append("insufficient web evidence")
             state.final_response = self._format_research(research)
@@ -45,6 +49,15 @@ class EdithRuntime:
         state.pending_steps = []
         state.status = TaskStatus.COMPLETED
         return self._save(state, state.final_response or "completed")
+
+    def execute_tool(self, state: TaskState, name: str, arguments: dict, approved: bool = False) -> dict:
+        if self.tools is None:
+            state.errors.append("tool executor is not configured")
+            return {"success": False, "error": "tool executor is not configured"}
+        result = self.tools.execute(name, arguments, approved=approved)
+        state.tool_calls.append({"tool": name, "arguments": arguments})
+        state.tool_results.append({"tool": name, "success": result.success, "error": result.error})
+        return {"success": result.success, "value": result.value, "error": result.error}
 
     def _format_research(self, research) -> str:
         if not research.citations:

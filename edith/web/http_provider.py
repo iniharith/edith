@@ -4,6 +4,7 @@ import json
 import os
 from urllib.parse import quote_plus
 from urllib.request import Request, urlopen
+from html.parser import HTMLParser
 from .contracts import SearchResponse, WebSource
 
 class HttpSearchProvider:
@@ -30,4 +31,20 @@ class HttpSearchProvider:
             return SearchResponse(query, (), (f"search provider failed: {type(exc).__name__}",))
 
     def retrieve(self, url: str) -> WebSource:
-        return WebSource(url, url, "", datetime.now(timezone.utc).isoformat())
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "EDITH/0.1"}), timeout=self.timeout) as response:
+                raw = response.read().decode("utf-8", errors="replace")
+            parser = _TextParser()
+            parser.feed(raw)
+            return WebSource(url, url, " ".join(parser.parts), datetime.now(timezone.utc).isoformat())
+        except Exception as exc:
+            return WebSource(url, url, "", datetime.now(timezone.utc).isoformat(), metadata={"error": type(exc).__name__})
+
+class _TextParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str] = []
+    def handle_data(self, data: str) -> None:
+        text = " ".join(data.split())
+        if text:
+            self.parts.append(text)
