@@ -15,8 +15,9 @@ Development pipeline:
 ```powershell
 python -m scripts.prepare_local_corpus
 python -m scripts.train_edith_tokenizer outputs/dev-corpus.txt --output outputs/edith-tokenizer.json
-python -m scripts.pretrain --corpus outputs/dev-corpus.txt --tokenizer outputs/edith-tokenizer.json --steps 2 --sequence-length 128
-python -m scripts.pretrain --corpus outputs/dev-corpus.txt --tokenizer outputs/edith-tokenizer.json --steps 2 --sequence-length 128 --resume
+python -m scripts.build_token_shards --corpus outputs/dev-corpus.txt --tokenizer outputs/edith-tokenizer.json
+python -m scripts.pretrain --shards outputs/shards/shards.json --steps 2 --sequence-length 128
+python -m scripts.pretrain --shards outputs/shards/shards.json --steps 2 --sequence-length 128 --resume
 ```
 
 The repository documentation corpus is only a pipeline validation dataset; it is far too small for useful language pretraining.

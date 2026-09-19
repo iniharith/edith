@@ -20,3 +20,7 @@ The repository documentation produced 13 cleaned, provenance-recorded developmen
 ## 2026-09-19 — checkpoint resume validation
 
 A full checkpoint containing model state, AdamW optimizer state, RNG state, completed step, and corpus/tokenizer hashes was saved after one step and loaded in a separate process. Training resumed successfully to step two. Validation loss changed from 10.375 to 9.875 and development-corpus perplexity from 32,048 to 19,438. The corpus is intentionally tiny, so these values verify mechanics rather than generalization.
+
+## 2026-09-19 — memory-mapped token shards
+
+The same development corpus was converted into deterministic `uint32` train and validation shards and consumed through NumPy memory maps. A complete 200M training and validation step succeeded without loading the corpus text or token array into Python memory. An initial unsigned-index incompatibility was detected and fixed by converting sampled batches to `torch.long`.

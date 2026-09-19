@@ -4,14 +4,24 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import numpy as np
 from tokenizers import Tokenizer
 from model.architecture import build_model
 from model.profiles import PROFILES
 
+def hash_files(*paths: Path) -> str:
+    digest = hashlib.sha256()
+    for path in paths:
+        with path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+    return digest.hexdigest()
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--corpus", required=True)
-    parser.add_argument("--tokenizer", required=True)
+    parser.add_argument("--corpus")
+    parser.add_argument("--shards")
+    parser.add_argument("--tokenizer")
     parser.add_argument("--output", default="outputs/checkpoint-200m.pt")
     parser.add_argument("--profile", choices=PROFILES, default="edith-200m")
     parser.add_argument("--sequence-length", type=int, default=128)
@@ -24,10 +34,21 @@ def main() -> None:
         raise SystemExit("training arguments exceed safe runner bounds")
     import torch
     if not torch.cuda.is_available(): raise SystemExit("CUDA is required for this profile")
-    corpus_bytes = Path(args.corpus).read_bytes(); tokenizer_bytes = Path(args.tokenizer).read_bytes()
-    corpus_hash = hashlib.sha256(corpus_bytes).hexdigest(); tokenizer_hash = hashlib.sha256(tokenizer_bytes).hexdigest()
-    tokenizer = Tokenizer.from_file(args.tokenizer)
-    ids = tokenizer.encode(corpus_bytes.decode("utf-8")).ids
+    if bool(args.corpus) == bool(args.shards): raise SystemExit("provide exactly one of --corpus or --shards")
+    validation_ids = None
+    if args.shards:
+        shard_manifest = json.loads(Path(args.shards).read_text(encoding="utf-8"))
+        tokenizer_path = args.tokenizer or shard_manifest["tokenizer_file"]
+        train_path, validation_path = Path(shard_manifest["train_file"]), Path(shard_manifest["validation_file"])
+        ids = np.memmap(train_path, dtype=np.uint32, mode="r")
+        validation_ids = np.memmap(validation_path, dtype=np.uint32, mode="r")
+        corpus_hash = hash_files(train_path, validation_path)
+    else:
+        if not args.tokenizer: raise SystemExit("--tokenizer is required with --corpus")
+        tokenizer_path = args.tokenizer; corpus_bytes = Path(args.corpus).read_bytes()
+        corpus_hash = hashlib.sha256(corpus_bytes).hexdigest()
+        tokenizer = Tokenizer.from_file(tokenizer_path); ids = tokenizer.encode(corpus_bytes.decode("utf-8")).ids
+    tokenizer_bytes = Path(tokenizer_path).read_bytes(); tokenizer_hash = hashlib.sha256(tokenizer_bytes).hexdigest()
     required = args.sequence_length + 1
     if len(ids) < required: ids = (ids * (required // max(1, len(ids)) + 1))[:required]
     spec = PROFILES[args.profile]; torch.manual_seed(42)
@@ -46,13 +67,14 @@ def main() -> None:
         optimizer.zero_grad(set_to_none=True); total = 0.0
         for micro in range(args.gradient_accumulation):
             start = (((completed_steps + step) * args.gradient_accumulation + micro) * args.sequence_length) % max(1, len(ids) - required)
-            batch = torch.tensor(ids[start:start + required], device="cuda").unsqueeze(0)
+            batch = torch.as_tensor(np.asarray(ids[start:start + required], dtype=np.int64), device="cuda", dtype=torch.long).unsqueeze(0)
             logits = model(batch[:, :-1])
             loss = torch.nn.functional.cross_entropy(logits.reshape(-1, spec.vocab_size), batch[:, 1:].reshape(-1))
             (loss / args.gradient_accumulation).backward(); total += float(loss.detach())
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); optimizer.step(); losses.append(total / args.gradient_accumulation)
-    model.eval(); validation_length = min(args.validation_tokens, max(16, len(ids) - 1), spec.max_sequence_length)
-    validation = torch.tensor(ids[-validation_length - 1:], device="cuda").unsqueeze(0)
+    model.eval(); validation_source = validation_ids if validation_ids is not None and len(validation_ids) > 16 else ids
+    validation_length = min(args.validation_tokens, max(16, len(validation_source) - 1), spec.max_sequence_length)
+    validation = torch.tensor(np.asarray(validation_source[-validation_length - 1:], dtype=np.int64), device="cuda").unsqueeze(0)
     with torch.no_grad():
         validation_logits = model(validation[:, :-1])
         validation_loss = float(torch.nn.functional.cross_entropy(validation_logits.reshape(-1, spec.vocab_size), validation[:, 1:].reshape(-1)))
