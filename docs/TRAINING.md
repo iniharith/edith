@@ -1,0 +1,7 @@
+# Training plan
+
+Training is deferred until the deterministic Matrix prototype and evaluation baselines are stable. Planned stages are manifest/license review, cleaning, deduplication, custom tokenizer training, random-initialized base pretraining, instruction/planning/tool/coding/safety tuning, adapter integration, checkpoint verification, quantization, and local deployment.
+
+Every dataset must have a source URL, license, content hash, and completed review. Every checkpoint must declare random initialization and hashes for configuration, data manifest, and tokenizer. No external model weights or runtime language-model APIs are permitted.
+
+Hardware requirements are intentionally not finalized: they depend on sequence length, vocabulary, dataset size, precision, batch strategy, and the selected 0.6B–1.7B target. The 4B limit is a hard ceiling, not a current training commitment.
