@@ -13,6 +13,8 @@ EDITH (Extended Distributed Intelligence and Tooling Hub) is a research project 
 
 Milestone A architecture scaffold is complete. The repository now contains shared task-state and cell contracts, named Matrix capability cells, tool and permission schemas, reviewed memory records, safety decisions, baseline configuration, and contract tests. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for assumptions and unfinished work.
 
+The deterministic end-to-end prototype is available through `python scripts/edith.py` (or the `edith` project command after installation). It is not a trained language model and does not access external services unless an adapter is explicitly injected.
+
 Run the dependency-free test suite with:
 
 ```text

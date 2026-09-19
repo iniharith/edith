@@ -21,10 +21,14 @@ This repository implements Milestone A from `docs/EDITH_SPEC.md`. It is a contra
 - `conf/edith.toml`: baseline runtime/model/sandbox policy
 - `tests`: independent contract tests
 
+## End-to-end prototype
+
+`edith.runtime.service.EdithRuntime` connects intent classification, bounded planning, optional web research, citations, permission gating, final response creation, and episodic experience persistence. Run `python scripts/edith.py` for the local deterministic CLI. Inject a concrete `WebSearchProvider` to enable web-backed research; no provider is enabled by default.
+
 ## Dependencies and hardware
 
 The scaffold requires Python 3.11+ and has no runtime model or network dependency. Future training requires a documented dataset license manifest, tokenizer/training stack, accelerator memory sized for the selected 0.6B–1.7B candidate, and reproducible checkpoints. A 4B model is a research ceiling, not a current target. Exact GPU, storage, and training-time estimates are intentionally deferred until sequence length, tokenizer vocabulary, dataset size, and precision are selected.
 
 ## Unfinished components
 
-Training/tokenizer pipeline, actual transformer implementation, web/search adapters, persistent storage, planner loop, sandbox worker, browser/computer adapters, vision, streaming ASR/TTS, emotion policy, connectors, benchmark suite, and production audit transport are not implemented yet.
+Training/tokenizer pipeline, actual transformer implementation, live web provider, hardened sandbox worker, browser/computer device adapters, vision/OCR backend, streaming ASR/TTS, connectors, and production audit transport are not implemented yet. Deterministic contracts, mocks, and safety boundaries are implemented and tested.
