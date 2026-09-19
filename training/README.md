@@ -1,5 +1,5 @@
-# Training placeholders
+# Training foundation
 
-Training is intentionally not started. Future modules must provide typed interfaces for dataset manifests, license/provenance review, cleaning, deduplication, custom tokenizer training, random-initialization model construction, pretraining, tuning, checkpointing, evaluation, quantization, and local inference.
+The training package currently contains contracts only. `DatasetManifest` requires a source URL, explicit license, content hash, and completed license review. `TrainingConfig` enforces random initialization and the 4B absolute ceiling. `CheckpointMetadata` prevents undocumented or externally initialized checkpoints from being treated as EDITH artifacts.
 
-The final model must use original weights initialized randomly. No external language-model weights or runtime provider may be included.
+No dataset download, tokenizer training, model construction, pretraining, or checkpoint writing is implemented yet.
