@@ -17,6 +17,15 @@ class SearchResponse:
     sources: tuple[WebSource, ...]
     warnings: tuple[str, ...] = ()
 
+@dataclass(frozen=True)
+class Citation:
+    url: str
+    title: str
+    quote: str
+    retrieved_at: str
+    confidence: float
+    source_rank: float
+
 class WebSearchProvider(Protocol):
     def search(self, query: str, limit: int = 5) -> SearchResponse: ...
     def retrieve(self, url: str) -> WebSource: ...
