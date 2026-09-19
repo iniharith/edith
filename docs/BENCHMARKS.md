@@ -16,3 +16,7 @@ These are startup-dominated smoke measurements, not sustained pretraining benchm
 ## 2026-09-19 — end-to-end development pretraining
 
 The repository documentation produced 13 cleaned, provenance-recorded development records. A custom BPE tokenizer was trained from that corpus, followed by two BF16 CUDA optimization steps at sequence length 128. The resulting random-initialized 200M checkpoint is approximately 402 MB and is stored locally under ignored `outputs/`. Losses were 10.5 and 10.625; this validates the pipeline only and is not evidence of learning from such a tiny run.
+
+## 2026-09-19 — checkpoint resume validation
+
+A full checkpoint containing model state, AdamW optimizer state, RNG state, completed step, and corpus/tokenizer hashes was saved after one step and loaded in a separate process. Training resumed successfully to step two. Validation loss changed from 10.375 to 9.875 and development-corpus perplexity from 32,048 to 19,438. The corpus is intentionally tiny, so these values verify mechanics rather than generalization.
