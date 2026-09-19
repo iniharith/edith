@@ -24,3 +24,7 @@ A full checkpoint containing model state, AdamW optimizer state, RNG state, comp
 ## 2026-09-19 — memory-mapped token shards
 
 The same development corpus was converted into deterministic `uint32` train and validation shards and consumed through NumPy memory maps. A complete 200M training and validation step succeeded without loading the corpus text or token array into Python memory. An initial unsigned-index incompatibility was detected and fixed by converting sampled batches to `torch.long`.
+
+## 2026-09-19 — WikiText-2 development run
+
+The Salesforce WikiText-2 raw dataset was downloaded from its maintained repository with CC BY-SA 3.0/GFDL provenance and per-source SHA-256 hashes. A new EDITH tokenizer produced 2,198,278 training tokens and 115,698 validation tokens. Ten 200M-model BF16 steps at sequence length 256 reduced sampled training loss from 10.6875 to 8.3125; validation loss was 8.6875 (perplexity 5,928). This short run demonstrates learning on real data but is not a trained release model.
