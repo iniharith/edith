@@ -44,10 +44,14 @@ class SafeToolExecutor:
         handler = self.registry.handler(name)
         if handler is None:
             return self._finish(ToolResult(name, False, error="tool adapter has no handler"), arguments)
-        try:
-            return self._finish(ToolResult(name, True, value=handler(**arguments)), arguments)
-        except Exception as exc:  # adapters must return failure records, never leak execution errors
-            return self._finish(ToolResult(name, False, error=f"adapter failed: {type(exc).__name__}"), arguments)
+        attempts = spec.max_retries + 1
+        for attempt in range(attempts):
+            try:
+                return self._finish(ToolResult(name, True, value=handler(**arguments)), arguments)
+            except Exception as exc:  # adapters must return failure records, never leak execution errors
+                if attempt == attempts - 1:
+                    return self._finish(ToolResult(name, False, error=f"adapter failed: {type(exc).__name__}"), arguments)
+        return self._finish(ToolResult(name, False, error="tool execution failed"), arguments)
 
     def _finish(self, result: ToolResult, arguments: dict[str, Any]) -> ToolResult:
         self.audit_path.parent.mkdir(parents=True, exist_ok=True)

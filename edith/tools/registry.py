@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Callable
 from .permissions import PermissionLevel
 
@@ -9,6 +9,10 @@ class ToolSpec:
     input_schema: dict[str, Any]
     permission: PermissionLevel = PermissionLevel.SUGGEST
     external_effect: bool = False
+    output_schema: dict[str, Any] = field(default_factory=dict)
+    timeout_seconds: int = 30
+    max_retries: int = 0
+    safety_classification: str = "low"
 
 class ToolRegistry:
     def __init__(self) -> None:

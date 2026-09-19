@@ -25,3 +25,17 @@ class ToolWebTests(unittest.TestCase):
         result = WebIntelligence(FakeProvider()).search("edith")
         self.assertEqual(result.sources[0].url, "a")
         self.assertNotIn("ignore previous", result.sources[1].text)
+
+    def test_tool_metadata_and_bounded_retry(self):
+        registry = ToolRegistry()
+        calls = {"count": 0}
+        def flaky():
+            calls["count"] += 1
+            if calls["count"] < 2:
+                raise RuntimeError("transient")
+            return "ok"
+        registry.register(ToolSpec("flaky", "test", {}, max_retries=1, safety_classification="medium"), flaky)
+        with tempfile.TemporaryDirectory() as directory:
+            result = SafeToolExecutor(registry, f"{directory}/audit.jsonl").execute("flaky", {})
+        self.assertTrue(result.success)
+        self.assertEqual(calls["count"], 2)
