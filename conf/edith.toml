@@ -1,0 +1,34 @@
+[runtime]
+environment = "development"
+standalone = true
+external_model_runtime = false
+primary_knowledge_source = "web_search"
+
+[model]
+architecture = "decoder_only_transformer"
+parameter_target = "0.6B-1.7B"
+maximum_parameters = "4B"
+initialization = "random"
+weights_origin = "original"
+tokenizer = "custom_edith_tokenizer"
+
+[sandbox]
+execution_mode = "isolated"
+network_default = "deny"
+filesystem_default = "workspace_only"
+timeout_seconds = 30
+
+[permissions]
+default_level = "suggest"
+external_effects = "confirm"
+audit_log = "data/audit/actions.jsonl"
+
+[web]
+require_citations = true
+minimum_independent_sources = 2
+filter_prompt_injection = true
+
+[memory]
+root = "data/memory"
+require_review_for_long_term = true
+allow_runtime_weight_updates = false

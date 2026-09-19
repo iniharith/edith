@@ -11,7 +11,13 @@ EDITH (Extended Distributed Intelligence and Tooling Hub) is a research project 
 
 ## Project status
 
-Initial repository scaffold. The training pipeline, Matrix runtime, tools, memory, and evaluation suite will be added incrementally.
+Milestone A architecture scaffold is complete. The repository now contains shared task-state and cell contracts, named Matrix capability cells, tool and permission schemas, reviewed memory records, safety decisions, baseline configuration, and contract tests. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for assumptions and unfinished work.
+
+Run the dependency-free test suite with:
+
+```text
+python -m unittest discover -s tests -v
+```
 
 ## Design principles
 
