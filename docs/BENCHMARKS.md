@@ -12,3 +12,7 @@ Profile: 200,827,904 parameters, BF16, AdamW, batch size 1, random initializatio
 | 256 | 1 | 2.02 GiB | 635.5 tokens/s | 10.5625 |
 
 These are startup-dominated smoke measurements, not sustained pretraining benchmarks. Longer runs with real tokenized data, gradient accumulation, checkpointing, and validation are required before estimating completion time.
+
+## 2026-09-19 — end-to-end development pretraining
+
+The repository documentation produced 13 cleaned, provenance-recorded development records. A custom BPE tokenizer was trained from that corpus, followed by two BF16 CUDA optimization steps at sequence length 128. The resulting random-initialized 200M checkpoint is approximately 402 MB and is stored locally under ignored `outputs/`. Losses were 10.5 and 10.625; this validates the pipeline only and is not evidence of learning from such a tiny run.
