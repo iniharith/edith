@@ -10,6 +10,7 @@ from typing import Any, Callable
 
 from .permissions import PermissionLevel
 from .registry import ToolRegistry
+from edith.core.validation import validate_arguments
 
 @dataclass(frozen=True)
 class ToolResult:
@@ -34,6 +35,10 @@ class SafeToolExecutor:
             return self._finish(ToolResult(name, False, error="emergency stop is active"), arguments)
         if not isinstance(arguments, dict):
             return self._finish(ToolResult(name, False, error="arguments must be an object"), arguments)
+        try:
+            validate_arguments(arguments, spec.input_schema)
+        except (TypeError, ValueError) as exc:
+            return self._finish(ToolResult(name, False, error=str(exc)), arguments)
         if spec.external_effect and spec.permission in {PermissionLevel.CONFIRM, PermissionLevel.TRUSTED_AUTOMATION} and not approved:
             return self._finish(ToolResult(name, False, error="explicit approval required", requires_confirmation=True), arguments)
         handler = self.registry.handler(name)
