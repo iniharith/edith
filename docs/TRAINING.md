@@ -5,3 +5,5 @@ Training is deferred until the deterministic Matrix prototype and evaluation bas
 Every dataset must have a source URL, license, content hash, and completed review. Every checkpoint must declare random initialization and hashes for configuration, data manifest, and tokenizer. No external model weights or runtime language-model APIs are permitted.
 
 Hardware requirements are intentionally not finalized: they depend on sequence length, vocabulary, dataset size, precision, batch strategy, and the selected 0.6B–1.7B target. The 4B limit is a hard ceiling, not a current training commitment.
+
+`model.smoke.RandomInitSmokeModel` only validates seeded random initialization and reproducibility with 16 toy weights. It is not EDITH's production model and must not be described as one.
